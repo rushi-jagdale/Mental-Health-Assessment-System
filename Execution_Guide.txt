@@ -1,0 +1,29 @@
+Execution Guide - Multi-Modal Emotion Recognition System
+
+
+
+Step 1: Make sure you have Python installed (version 3.7 or higher).
+
+Step 2: Install required packages using pip:
+pip install -r requirements.txt
+
+step 3:
+
+Set your Google Gemini API key:
+
+   Open the main  Streamlit file.
+   Replace `YOUR_API_KEY` in the line `genai.configure(api_key="YOUR_API_KEY")` with your actual Google API key.
+
+ Gemini version:
+   - This project uses: `gemini-2.0-flash`
+   - You can adjust this if using another version of the Gemini model.
+
+
+
+Step 4: Run the Streamlit application:
+streamlit run app.py
+
+Step 4: Choose an input type (Text, Audio, or Image) and follow the instructions on the screen.
+
+
+
