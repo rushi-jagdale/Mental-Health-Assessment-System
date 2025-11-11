@@ -9,6 +9,7 @@ from scipy.io.wavfile import write
 from sklearn.preprocessing import LabelEncoder
 from tensorflow.keras.models import load_model
 import google.generativeai as genai
+from dotenv import load_dotenv
 import io
 
 # Load models and vectorizers
@@ -33,7 +34,18 @@ emoji_map = {
 }
 
 # Gemini setup (replace key securely)
-genai.configure(api_key="AIzaSyAnJTOXMLwYeB7IVcpOGe-rmqEMiAWXc6w")
+
+# Load environment variables from .env
+load_dotenv()
+
+# Get the Gemini API key from environment
+api_key = os.getenv("GEMINI_API_KEY")
+
+# Configure Gemini securely
+if not api_key:
+    raise ValueError("GEMINI_API_KEY not found. Please add it to your .env file.")
+    
+genai.configure(api_key=api_key)
 gemini_model = genai.GenerativeModel('gemini-2.0-flash')
 
 def generate_gemini_feedback(predicted_emotion, probabilities):
